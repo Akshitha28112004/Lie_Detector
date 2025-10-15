@@ -1,0 +1,47 @@
+======================================================================
+LIE DETECTOR - Full Dataset Testing
+======================================================================
+Model loaded successfully. Accuracy: 0.76
+
+Testing 121 videos...
+----------------------------------------------------------------------
+Processed 20/121 videos...
+Processed 40/121 videos...
+Processed 60/121 videos...
+Processed 80/121 videos...
+Processed 100/121 videos...
+Processed 120/121 videos...
+
+======================================================================
+RESULTS
+======================================================================
+
+Overall Accuracy: 73.55%
+
+Per-Class Performance:
+  Deceptive: 34/61 correct (55.74%)
+  Truthful: 55/60 correct (91.67%)
+  Balanced Accuracy: 73.70%
+
+Confusion Matrix:
+                Predicted
+              Dec    Truth
+Actual Dec     34     27
+       Truth    5     55
+
+Detailed Classification Report:
+----------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+   Deceptive       0.87      0.56      0.68        61
+    Truthful       0.67      0.92      0.77        60
+
+    accuracy                           0.74       121
+   macro avg       0.77      0.74      0.73       121
+weighted avg       0.77      0.74      0.73       121
+
+Average Confidence: 57.92%
+
+======================================================================
+Testing Complete!
+======================================================================
