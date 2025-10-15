@@ -234,7 +234,7 @@ const Home = () => {
                         </div>
                       </div>
 
-                      <div className="space-y-3">
+                      <div className="space-y-3 mb-4">
                         <div>
                           <div className="flex justify-between text-sm mb-1">
                             <span className="text-rose-400">Deceptive</span>
@@ -260,6 +260,60 @@ const Home = () => {
                           />
                         </div>
                       </div>
+
+                      {/* Reasoning Section */}
+                      {result.reasoning && (
+                        <div className="mt-6 pt-6 border-t border-slate-700">
+                          <h4 className="text-lg font-semibold text-white mb-3">Analysis Reasoning</h4>
+                          
+                          {/* Summary */}
+                          <div className="bg-slate-800/50 rounded-lg p-4 mb-4">
+                            <p className="text-sm text-slate-300 leading-relaxed">
+                              {result.reasoning.summary}
+                            </p>
+                          </div>
+
+                          {/* Indicators Grid */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {/* Audio Indicators */}
+                            <div className="bg-slate-800/30 rounded-lg p-4">
+                              <h5 className="text-sm font-semibold text-cyan-400 mb-3 flex items-center gap-2">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                </svg>
+                                Audio Indicators
+                              </h5>
+                              <ul className="space-y-2">
+                                {result.reasoning.audio_indicators.map((indicator, idx) => (
+                                  <li key={idx} className="text-xs text-slate-400 flex items-start gap-2">
+                                    <span className="text-cyan-500 mt-0.5">•</span>
+                                    <span>{indicator}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            {/* Visual Indicators */}
+                            <div className="bg-slate-800/30 rounded-lg p-4">
+                              <h5 className="text-sm font-semibold text-purple-400 mb-3 flex items-center gap-2">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                Visual Indicators
+                              </h5>
+                              <ul className="space-y-2">
+                                {result.reasoning.visual_indicators.map((indicator, idx) => (
+                                  <li key={idx} className="text-xs text-slate-400 flex items-start gap-2">
+                                    <span className="text-purple-500 mt-0.5">•</span>
+                                    <span>{indicator}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      )}
                     </CardContent>
                   </Card>
                 )}
