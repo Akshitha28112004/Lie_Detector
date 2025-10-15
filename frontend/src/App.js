@@ -19,12 +19,10 @@ const Home = () => {
   const [analyzing, setAnalyzing] = useState(false);
   const [result, setResult] = useState(null);
   const [history, setHistory] = useState([]);
-  const [stats, setStats] = useState({ total_analyses: 0, deceptive_count: 0, truthful_count: 0 });
   const [dragActive, setDragActive] = useState(false);
 
   useEffect(() => {
     fetchHistory();
-    fetchStats();
   }, []);
 
   const fetchHistory = async () => {
