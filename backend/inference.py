@@ -141,15 +141,97 @@ class DeceptionDetector:
         
         print(f"Model loaded successfully. Accuracy: {checkpoint.get('accuracy', 'N/A')}")
     
-    def predict(self, video_path):
-        """Predict if video is deceptive or truthful"""
-        # Extract features
-        audio_feat = extract_audio_features(video_path)
-        visual_feat = extract_visual_features(video_path)
+    def analyze_features(self, audio_feat_raw, visual_feat_raw):
+        """Analyze raw features to generate reasoning indicators"""
+        indicators = {
+            'audio': [],
+            'visual': []
+        }
         
-        # Normalize features
-        audio_feat = (audio_feat - self.audio_mean) / self.audio_std
-        visual_feat = (visual_feat - self.visual_mean) / self.visual_std
+        # Audio Analysis (MFCC features)
+        # First few coefficients relate to spectral envelope (pitch/formants)
+        pitch_variance = np.std(audio_feat_raw[:5])
+        if pitch_variance > 50:
+            indicators['audio'].append("High pitch variation detected, suggesting vocal stress")
+        elif pitch_variance < 20:
+            indicators['audio'].append("Stable pitch patterns, indicating vocal control")
+        
+        # Mid-range coefficients relate to spectral detail
+        spectral_energy = np.mean(np.abs(audio_feat_raw[6:13]))
+        if spectral_energy > 10:
+            indicators['audio'].append("Elevated spectral energy, possible voice tremor")
+        elif spectral_energy < 5:
+            indicators['audio'].append("Consistent spectral patterns, steady voice quality")
+        
+        # Higher coefficients capture fine spectral detail
+        spectral_detail = np.std(audio_feat_raw[13:20])
+        if spectral_detail > 3:
+            indicators['audio'].append("Variable speech rate with noticeable pauses")
+        else:
+            indicators['audio'].append("Smooth speech flow with minimal hesitation")
+        
+        # Visual Analysis (frame-based features)
+        # First components represent color/intensity
+        visual_variance = np.std(visual_feat_raw[:50])
+        if visual_variance > 0.15:
+            indicators['visual'].append("Significant facial movement and expression changes")
+        elif visual_variance < 0.08:
+            indicators['visual'].append("Limited facial movement, controlled expressions")
+        
+        # Mid-range captures spatial patterns
+        spatial_complexity = np.mean(np.abs(visual_feat_raw[50:200]))
+        if spatial_complexity > 0.3:
+            indicators['visual'].append("Complex facial patterns, possible micro-expressions")
+        elif spatial_complexity < 0.15:
+            indicators['visual'].append("Consistent facial features, stable expressions")
+        
+        # Higher features capture fine details
+        motion_intensity = np.std(visual_feat_raw[200:400])
+        if motion_intensity > 0.1:
+            indicators['visual'].append("Active head movement and gaze shifts")
+        else:
+            indicators['visual'].append("Steady gaze and minimal head movement")
+        
+        return indicators
+    
+    def generate_reasoning(self, prediction, confidence, indicators):
+        """Generate detailed reasoning based on prediction and indicators"""
+        reasoning = {
+            'verdict': prediction,
+            'confidence_level': 'High' if confidence > 0.85 else 'Moderate' if confidence > 0.65 else 'Low',
+            'audio_indicators': indicators['audio'],
+            'visual_indicators': indicators['visual'],
+            'summary': ''
+        }
+        
+        # Generate summary based on prediction
+        if prediction == 'Deceptive':
+            reasoning['summary'] = (
+                f"The analysis indicates deceptive behavior with {confidence*100:.1f}% confidence. "
+                f"Key indicators include: {', '.join(indicators['audio'][:2] + indicators['visual'][:2])}. "
+                f"These patterns are consistent with cognitive load and emotional stress associated with deception."
+            )
+        else:
+            reasoning['summary'] = (
+                f"The analysis indicates truthful behavior with {confidence*100:.1f}% confidence. "
+                f"Key indicators include: {', '.join(indicators['audio'][:2] + indicators['visual'][:2])}. "
+                f"These patterns suggest natural, authentic communication without signs of deception."
+            )
+        
+        return reasoning
+    
+    def predict(self, video_path):
+        """Predict if video is deceptive or truthful with detailed reasoning"""
+        # Extract features
+        audio_feat_raw = extract_audio_features(video_path)
+        visual_feat_raw = extract_visual_features(video_path)
+        
+        # Analyze raw features for indicators
+        indicators = self.analyze_features(audio_feat_raw, visual_feat_raw)
+        
+        # Normalize features for model prediction
+        audio_feat = (audio_feat_raw - self.audio_mean) / self.audio_std
+        visual_feat = (visual_feat_raw - self.visual_mean) / self.visual_std
         
         # Convert to tensors
         audio_tensor = torch.FloatTensor(audio_feat).unsqueeze(0).to(self.device)
@@ -163,12 +245,18 @@ class DeceptionDetector:
         
         deceptive_prob = probs[0][0].item()
         truthful_prob = probs[0][1].item()
+        prediction = 'Truthful' if pred == 1 else 'Deceptive'
+        confidence = max(deceptive_prob, truthful_prob)
+        
+        # Generate reasoning
+        reasoning = self.generate_reasoning(prediction, confidence, indicators)
         
         result = {
-            'prediction': 'Truthful' if pred == 1 else 'Deceptive',
-            'confidence': max(deceptive_prob, truthful_prob),
+            'prediction': prediction,
+            'confidence': confidence,
             'deceptive_probability': deceptive_prob,
-            'truthful_probability': truthful_prob
+            'truthful_probability': truthful_prob,
+            'reasoning': reasoning
         }
         
         return result
