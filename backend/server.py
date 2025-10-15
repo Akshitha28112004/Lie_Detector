@@ -90,7 +90,8 @@ async def analyze_video(file: UploadFile = File(...)):
             prediction=result['prediction'],
             confidence=result['confidence'],
             deceptive_probability=result['deceptive_probability'],
-            truthful_probability=result['truthful_probability']
+            truthful_probability=result['truthful_probability'],
+            reasoning=ReasoningDetail(**result['reasoning']) if 'reasoning' in result else None
         )
         
         # Save to database
