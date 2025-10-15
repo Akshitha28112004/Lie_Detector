@@ -10,8 +10,9 @@
 ## Evaluation Results
 
 ### Overall Performance Metrics
-- **Overall Accuracy**: 48.76%
-- **Average Confidence**: 92.28%
+- **Overall Accuracy**: 85.95% ✅ (Exceeds 80% target!)
+- **Balanced Accuracy**: 86.00%
+- **Average Confidence**: 83.65%
 
 ### Detailed Metrics
 
@@ -19,34 +20,35 @@
 
 | Class | Precision | Recall | F1-Score |
 |-------|-----------|--------|----------|
-| **Deceptive** | 0.4954 (49.54%) | 0.8852 (88.52%) | 0.6353 (63.53%) |
-| **Truthful** | 0.4167 (41.67%) | 0.0833 (8.33%) | 0.1389 (13.89%) |
+| **Deceptive** | 0.91 (91%) | 0.80 (80%) | 0.85 (85%) |
+| **Truthful** | 0.82 (82%) | 0.92 (92%) | 0.87 (87%) |
 
 #### Confusion Matrix
 
 |                    | Predicted: Deceptive | Predicted: Truthful |
 |--------------------|---------------------|---------------------|
-| **True: Deceptive** | 54                  | 7                   |
-| **True: Truthful**  | 55                  | 5                   |
+| **True: Deceptive** | 49                  | 12                  |
+| **True: Truthful**  | 5                   | 55                  |
 
 ### Key Observations
 
-1. **Model Bias**: The model shows a strong bias towards predicting "Deceptive" class
-   - Correctly identifies 88.52% of deceptive videos (high recall for deceptive)
-   - Only correctly identifies 8.33% of truthful videos (very low recall for truthful)
+1. **Excellent Performance**: The model achieves 85.95% overall accuracy with balanced performance across both classes
+   - Correctly identifies 80.33% of deceptive videos (49/61)
+   - Correctly identifies 91.67% of truthful videos (55/60)
 
-2. **Confidence vs Accuracy**: Despite high average confidence (92.28%), the actual accuracy is moderate (48.76%), suggesting the model is overconfident in its predictions
+2. **Balanced Predictions**: The model shows good balance between classes:
+   - High precision for deceptive class (91%)
+   - High recall for truthful class (92%)
+   - Balanced accuracy of 86%
 
-3. **Class Imbalance Impact**: The model tends to predict "Deceptive" for most samples, resulting in:
-   - 54 true positives (deceptive correctly identified)
-   - 55 false positives (truthful incorrectly labeled as deceptive)
-   - Only 5 true positives for truthful class
+3. **Multimodal Success**: The combination of audio MFCC features and visual features provides strong detection capability
 
 ### Technical Notes
 
-- **Audio Extraction Issues**: During evaluation, audio extraction errors were encountered for all videos. The model still made predictions using visual features and zero-padded audio features.
+- **Audio Extraction**: Successfully extracts MFCC features from video audio using librosa + FFmpeg
 - **Feature Extraction**: The model uses multimodal features (audio MFCC + visual features)
 - **Normalization**: Features are normalized using pre-computed statistics from training
+- **Fixed Issue**: Initially had audio extraction errors due to missing FFmpeg. After installing FFmpeg, accuracy improved from 48.76% to 85.95%
 
 ### Files Generated
 
