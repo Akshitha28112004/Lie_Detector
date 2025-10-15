@@ -323,42 +323,6 @@ const Home = () => {
               </CardContent>
             </Card>
           </TabsContent>
-
-          {/* Stats Tab */}
-          <TabsContent value="stats">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="text-white">Total Analyses</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-4xl font-bold text-cyan-400" data-testid="total-analyses">
-                    {stats.total_analyses}
-                  </p>
-                </CardContent>
-              </Card>
-              <Card className="bg-rose-500/10 border-rose-500/50">
-                <CardHeader>
-                  <CardTitle className="text-white">Deceptive</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-4xl font-bold text-rose-400" data-testid="deceptive-count">
-                    {stats.deceptive_count}
-                  </p>
-                </CardContent>
-              </Card>
-              <Card className="bg-emerald-500/10 border-emerald-500/50">
-                <CardHeader>
-                  <CardTitle className="text-white">Truthful</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-4xl font-bold text-emerald-400" data-testid="truthful-count">
-                    {stats.truthful_count}
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
         </Tabs>
       </div>
     </div>
