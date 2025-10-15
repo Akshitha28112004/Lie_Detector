@@ -94,7 +94,6 @@ const Home = () => {
       setResult(response.data);
       toast.success("Analysis complete!");
       fetchHistory();
-      fetchStats();
     } catch (error) {
       console.error("Error analyzing video:", error);
       toast.error(error.response?.data?.detail || "Analysis failed. Please try again.");
