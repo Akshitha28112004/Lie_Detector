@@ -140,10 +140,6 @@ const Home = () => {
               <History className="w-4 h-4 mr-2" />
               History
             </TabsTrigger>
-            <TabsTrigger value="stats" data-testid="stats-tab">
-              <BarChart3 className="w-4 h-4 mr-2" />
-              Statistics
-            </TabsTrigger>
           </TabsList>
 
           {/* Analyze Tab */}
