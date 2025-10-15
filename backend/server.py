@@ -37,6 +37,13 @@ except Exception as e:
     detector = None
 
 # Define Models
+class ReasoningDetail(BaseModel):
+    verdict: str
+    confidence_level: str
+    audio_indicators: List[str]
+    visual_indicators: List[str]
+    summary: str
+
 class AnalysisResult(BaseModel):
     model_config = ConfigDict(extra="ignore")
     
@@ -46,6 +53,7 @@ class AnalysisResult(BaseModel):
     confidence: float
     deceptive_probability: float
     truthful_probability: float
+    reasoning: Optional[ReasoningDetail] = None
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 # Routes
